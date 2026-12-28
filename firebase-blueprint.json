@@ -1,0 +1,233 @@
+{
+  "entities": {
+    "Order": {
+      "title": "Order",
+      "description": "Pesanan pelanggan Warkop Antheng Jombang (dine-in atau takeaway) beserta status pembayaran, estimasi waktu siap, dan detail item.",
+      "type": "object",
+      "properties": {
+        "orderCode": {
+          "type": "string",
+          "description": "Kode unik pesanan yang juga menjadi ID dokumen dan nilai barcode Code128.",
+          "minLength": 6,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "customerName": {
+          "type": "string",
+          "description": "Nama panggilan pesanan pelanggan (tanpa PII).",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "orderType": {
+          "type": "string",
+          "description": "Jenis pesanan: makan di sini atau bawa pulang.",
+          "enum": ["dine_in", "takeaway"]
+        },
+        "tableNumber": {
+          "type": "string",
+          "description": "Nomor meja bila makan di sini, string kosong bila bawa pulang.",
+          "maxLength": 20
+        },
+        "notes": {
+          "type": "string",
+          "description": "Catatan tambahan pesanan.",
+          "maxLength": 200
+        },
+        "paymentMethod": {
+          "type": "string",
+          "description": "Metode pembayaran yang dipilih pelanggan.",
+          "enum": ["qris", "cash"]
+        },
+        "paymentStatus": {
+          "type": "string",
+          "description": "Status pembayaran pesanan.",
+          "enum": ["unpaid", "paid"]
+        },
+        "status": {
+          "type": "string",
+          "description": "Tahapan pemrosesan pesanan.",
+          "enum": ["pending_payment", "preparing", "ready", "completed", "cancelled"]
+        },
+        "items": {
+          "type": "array",
+          "description": "Daftar item pesanan yang dibatasi maksimal 40 baris."
+        },
+        "itemCount": {
+          "type": "integer",
+          "description": "Total kuantitas item dalam pesanan (1 sampai 200)."
+        },
+        "totalAmount": {
+          "type": "integer",
+          "description": "Total harga pesanan termasuk biaya parkir dalam Rupiah (1000 sampai 50000000)."
+        },
+        "parkingType": {
+          "type": "string",
+          "description": "Pilihan kendaraan pelanggan untuk biaya parkir.",
+          "enum": ["none", "bike", "car"]
+        },
+        "parkingFee": {
+          "type": "integer",
+          "description": "Biaya parkir tambahan: 0 (tidak bawa), 2000 (sepeda/motor), 3000 (mobil)."
+        },
+        "cashReceived": {
+          "type": "integer",
+          "description": "Nominal uang tunai yang dibayarkan pelanggan dalam Rupiah (0 sampai 50000000)."
+        },
+        "changeAmount": {
+          "type": "integer",
+          "description": "Nominal kembalian pelanggan dalam Rupiah (0 sampai 50000000)."
+        },
+        "callingActive": {
+          "type": "boolean",
+          "description": "Menandai apakah suara panggilan pengambilan sedang berdering untuk pesanan siap diambil."
+        },
+        "estimatedMinutes": {
+          "type": "integer",
+          "description": "Durasi estimasi pembuatan pesanan dalam menit (0 sampai 180)."
+        },
+        "estimatedReadyAtMs": {
+          "type": "integer",
+          "description": "Timestamp epoch milidetik perkiraan pesanan selesai."
+        },
+        "createdDayKey": {
+          "type": "string",
+          "description": "Kunci tanggal lokal WIB untuk rekap harian (YYYY-MM-DD).",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "createdMonthKey": {
+          "type": "string",
+          "description": "Kunci bulan lokal WIB untuk rekap bulanan (YYYY-MM).",
+          "minLength": 7,
+          "maxLength": 7,
+          "pattern": "^[0-9]{4}-[0-9]{2}$"
+        },
+        "createdYearKey": {
+          "type": "string",
+          "description": "Kunci tahun lokal WIB untuk rekap tahunan (YYYY).",
+          "minLength": 4,
+          "maxLength": 4,
+          "pattern": "^[0-9]{4}$"
+        },
+        "cashierName": {
+          "type": "string",
+          "description": "Nama kasir yang memproses pembayaran atau status pesanan.",
+          "maxLength": 60
+        },
+        "cashierUid": {
+          "type": "string",
+          "description": "UID kasir yang memproses pesanan.",
+          "maxLength": 128
+        },
+        "paidAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu konfirmasi pembayaran (server timestamp)."
+        },
+        "completedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pesanan selesai diserahkan (server timestamp)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pesanan dibuat (server timestamp, immutable)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu perubahan terakhir (server timestamp)."
+        }
+      },
+      "required": [
+        "orderCode",
+        "customerName",
+        "orderType",
+        "tableNumber",
+        "notes",
+        "paymentMethod",
+        "paymentStatus",
+        "status",
+        "items",
+        "itemCount",
+        "totalAmount",
+        "estimatedMinutes",
+        "estimatedReadyAtMs",
+        "createdDayKey",
+        "createdMonthKey",
+        "createdYearKey",
+        "cashierName",
+        "cashierUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminMember": {
+      "title": "AdminMember",
+      "description": "Daftar kasir / staf yang diberi akses mengelola antrean dan rekap penjualan.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "UID Firebase Auth anggota kasir.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Nama tampilan kasir.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "role": {
+          "type": "string",
+          "description": "Peran akses.",
+          "enum": ["cashier", "admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu penambahan kasir (server timestamp)."
+        }
+      },
+      "required": ["uid", "displayName", "role", "createdAt"]
+    },
+    "CashierSettings": {
+      "title": "CashierSettings",
+      "description": "Menyimpan kode akses kasir (PIN) untuk masuk dashboard kasir tanpa login Google.",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "Kode akses kasir (4 sampai 20 karakter huruf besar atau angka).",
+          "minLength": 4,
+          "maxLength": 20,
+          "pattern": "^[A-Z0-9]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembaruan kode kasir (server timestamp)."
+        }
+      },
+      "required": ["code", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/orders/{orderId}": {
+      "schema": { "$ref": "Order" },
+      "description": "Menyimpan seluruh pesanan pelanggan Warkop Antheng Jombang untuk pemindaian kasir, countdown waktu siap, struk digital, dan rekap harian/bulanan/tahunan."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "AdminMember" },
+      "description": "Menyimpan daftar UID kasir/admin terverifikasi."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "CashierSettings" },
+      "description": "Pengaturan outlet termasuk kode akses kasir."
+    }
+  }
+}

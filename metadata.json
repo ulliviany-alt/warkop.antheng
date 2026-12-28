@@ -1,0 +1,6 @@
+{
+  "name": "Warkop Antheng Jombang",
+  "description": "Sistem pemesanan pelanggan dari meja dan kasir real-time untuk Warkop Antheng Jombang, Jawa Timur. Dilengkapi barcode pembayaran, timer notifikasi pesanan, rekap harian/bulanan/tahunan dine-in vs takeaway, dan struk digital.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
